@@ -1,0 +1,137 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f7f3ee;
+    color: #3e2f25;
+}
+
+/* ===== SLIDING OFFER BARS ===== */
+.offerBar {
+    background-color: #c7a17a;
+    overflow: hidden;
+}
+
+.offerBar.bottom {
+    margin-top: 60px;
+}
+
+.offerTextWrapper {
+    display: flex;
+    width: max-content;
+    animation: slideText 20s linear infinite;
+}
+
+.offerText {
+    padding: 10px 0;
+    font-size: 14px;
+    color: white;
+    white-space: nowrap;
+    margin-right: 50px;
+}
+
+.offerText::after {
+    content: attr(data-text);
+    margin-left: 50px;
+}
+
+@keyframes slideText {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* ===== HEADER ===== */
+header {
+    width: 1200px;
+    margin: auto;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: #f7f3ee;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+}
+
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #3e2f25;
+    font-weight: 600;
+}
+
+/* ===== SHOP OPTIONS ===== */
+.shopOptions {
+    text-align: center;
+    padding: 60px 20px 40px 20px;
+}
+
+.shopOptions h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 40px;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.shopBtn {
+    padding: 20px 40px;
+    background-color: #c7a17a;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.shopBtn:hover {
+    background-color: #b08a63;
+}
+
+/* ===== CLOTHES GRID ===== */
+.clothesSection {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.clothesSection h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 30px;
+}
+
+.clothesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.clothesCard img {
+    width: 100%;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.clothesCard img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #3e2f25;
+    color: #f7f3ee;
+    text-align: center;
+    padding: 20px;
+}

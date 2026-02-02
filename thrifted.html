@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thrifted Clothes | Manha Noor</title>
+    <link rel="stylesheet" href="thrifted.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== TOP SLIDING OFFER ===== -->
+<div class="offerBar">
+    <div class="offerTextWrapper">
+        <div class="offerText" data-text="Welcome to Thrifted! •">Welcome to Thrifted! •</div>
+        <div class="offerText" data-text="Welcome to Thrifted! •">Welcome to Thrifted! •</div>
+    </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="logo">Manha Noor</div>
+    <nav>
+        <a href="choose.html">Home</a>
+        <a href="index.html#footer">About Us</a>
+        <a href="index.html#footer">Contact</a>
+    </nav>
+</header>
+
+<!-- ===== BUBBLES MESSAGES ===== -->
+<div class="bubbleContainer">
+    <div class="bubble">New Arrival!</div>
+    <div class="bubble">50% Off!</div>
+    <div class="bubble">Limited Edition!</div>
+    <div class="bubble">Trending Now!</div>
+    <div class="bubble">Just In!</div>
+</div>
+
+<!-- ===== PRODUCTS GRID ===== -->
+<section class="productsSection">
+    <h2>Thrifted Collection</h2>
+    <div class="productsGrid">
+        <div class="productCard" data-name="Vintage Shirt" data-price="25">
+            <img src="image1.jpg" alt="Thrifted 1">
+            <h3>Vintage Shirt</h3>
+            <p>Size: M</p>
+            <p>Price: $25</p>
+            <button class="addBtn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+        <div class="productCard" data-name="Retro Jacket" data-price="40">
+            <img src="image2.jpg" alt="Thrifted 2">
+            <h3>Retro Jacket</h3>
+            <p>Size: L</p>
+            <p>Price: $40</p>
+            <button class="addBtn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+        <div class="productCard" data-name="Classic Dress" data-price="30">
+            <img src="image3.jpg" alt="Thrifted 3">
+            <h3>Classic Dress</h3>
+            <p>Size: S</p>
+            <p>Price: $30</p>
+            <button class="addBtn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+        <div class="productCard" data-name="Denim Pants" data-price="35">
+            <img src="image4.jpg" alt="Thrifted 4">
+            <h3>Denim Pants</h3>
+            <p>Size: M</p>
+            <p>Price: $35</p>
+            <button class="addBtn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CART SUMMARY ===== -->
+<div class="cartSummary">
+    <h3>Cart</h3>
+    <ul id="cartItems"></ul>
+    <p>Total: $<span id="cartTotal">0</span></p>
+    <button id="continueBtn" onclick="goToPayment()">Continue to Payment</button>
+</div>
+
+<footer>
+    <p>© 2026 Manha Noor. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(button) {
+    const productCard = button.closest('.productCard');
+    const name = productCard.getAttribute('data-name');
+    const price = parseFloat(productCard.getAttribute('data-price'));
+
+    // Push item into cart
+    cart.push({ name, price });
+
+    // Update cart popup
+    updateCart();
+}
+
+function updateCart() {
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartSummary = document.querySelector('.cartSummary');
+
+    cartItems.innerHTML = '';
+    let total = 0;
+
+    cart.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.name} - $${item.price}`;
+        cartItems.appendChild(li);
+        total += item.price;
+    });
+
+    cartTotal.textContent = total;
+
+    // Show cart popup
+    cartSummary.style.display = 'block';
+}
+
+function goToPayment() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    window.location.href = 'payment.html';
+}
+</script>
+
+</body>
+</html>

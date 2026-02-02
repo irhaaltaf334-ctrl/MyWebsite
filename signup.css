@@ -1,0 +1,175 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f7f3ee;
+    color: #3e2f25;
+}
+
+/* ===== OFFER WATERMARK BAR ===== */
+
+.offerBar {
+    background-color: #c7a17a;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.offerBar.bottom {
+    margin-top: 60px;
+}
+
+.offerText {
+    display: inline-block;
+    padding: 10px 0;
+    font-size: 14px;
+    color: white;
+    animation: slideText 18s linear infinite;
+}
+
+@keyframes slideText {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* ===== HEADER ===== */
+
+header {
+    width: 1200px;
+    margin: auto;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    animation: fadeDown 1.5s ease;
+}
+
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #3e2f25;
+}
+
+/* ===== SIGNUP SECTION ===== */
+
+.signupSection {
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.signupBox {
+    width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    animation: zoomIn 1.2s ease;
+}
+
+.signupBox h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 30px;
+}
+
+/* INPUTS */
+
+.inputBox {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.inputBox input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 2px solid #c7a17a;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+}
+
+.inputBox label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    color: #7a5c4b;
+    transition: 0.3s;
+}
+
+.inputBox input:focus + label,
+.inputBox input:valid + label {
+    top: -14px;
+    font-size: 12px;
+    color: #b08a63;
+}
+
+/* BUTTON */
+
+.signupBtn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background-color: #c7a17a;
+    color: white;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.signupBtn:hover {
+    background-color: #b08a63;
+}
+
+.loginText {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.loginText a {
+    color: #c7a17a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background-color: #3e2f25;
+    color: #f7f3ee;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

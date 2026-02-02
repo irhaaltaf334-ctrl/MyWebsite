@@ -1,0 +1,159 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>New Arrivals | Manha Noor</title> 
+    <link rel="stylesheet" href="new.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins&display=swap" rel="stylesheet"> 
+</head> 
+<body> 
+<div class="offerBar"> 
+    <div class="offerTextWrapper"> 
+        <div class="offerText" data-text="Check Out Our New Arrivals! •">Check Out Our New Arrivals! •</div> 
+        <div class="offerText" data-text="Check Out Our New Arrivals! •">Check Out Our New Arrivals! •</div> 
+    </div> 
+</div> 
+<header> 
+    <div class="logo">Manha Noor</div> 
+    <nav> 
+        <a href="choose.html">Home</a> 
+        <a href="index.html#footer">About Us</a>
+        <a href="index.html#footer">Contact</a>
+    </nav> 
+</header> 
+<section class="productsSection"> 
+    <h2>New Arrivals</h2> 
+    <div class="productsGrid"> 
+        <!-- 8 Products --> 
+        <div class="productCard" data-name="Shirt 1" data-price="30"> 
+            <img src="image1.jpg" alt="Shirt 1"> 
+            <h3>Shirt 1</h3> 
+            <p class="productPrice">Price: $30</p> 
+            <p>Size: S, M, L</p> 
+            <button class="addBtn" onclick="openSizeMenu(this)">Add to Cart</button> 
+        </div> 
+        <div class="productCard" data-name="Shirt 2" data-price="35"> 
+            <img src="image2.jpg" alt="Shirt 2"> 
+            <h3>Shirt 2</h3> 
+            <p class="productPrice">Price: $35</p> 
+            <p>Size: S, M, L</p> 
+            <button class="addBtn" onclick="openSizeMenu(this)">Add to Cart</button> 
+        </div> 
+        <div class="productCard" data-name="Shirt 3" data-price="28"> 
+            <img src="image3.jpg" alt="Shirt 3"> 
+            <h3>Shirt 3</h3> 
+            <p class="productPrice">Price: $28</p> 
+            <p>Size: S, M, L</p> 
+            <button class="addBtn" onclick="openSizeMenu(this)">Add to Cart</button> 
+        </div> 
+        <div class="productCard" data-name="Shirt 4" data-price="32"> 
+            <img src="image4.jpg" alt="Shirt 4"> 
+            <h3>Shirt 4</h3> 
+            <p class="productPrice">Price: $32</p> 
+            <p>Size: S, M, L</p> 
+            <button class="addBtn" onclick="openSizeMenu(this)">Add to Cart</button> 
+        </div> 
+        <div class="productCard" data-name="Shirt 5" data-price="40"> 
+            <img src="image5.jpg" alt="Shirt 5"> 
+            <h3>Shirt 5</h3> 
+            <p class="productPrice">Price: $40</p> 
+            <p>Size: S, M, L</p> 
+            <button class="addBtn" onclick="openSizeMenu(this)">Add to Cart</button> 
+        </div> 
+        <div class="productCard" data-name="Shirt 6" data-price="27"> 
+            <img src="image6.jpg" alt="Shirt 6"> 
+            <h3>Shirt 6</h3> 
+            <p class="productPrice">Price: $27</p> 
+            <p>Size: S, M, L</p> 
+            <button class="addBtn" onclick="openSizeMenu(this)">Add to Cart</button> 
+        </div> 
+        <div class="productCard" data-name="Shirt 7" data-price="33"> 
+            <img src="image8.jpg" alt="Shirt 7"> 
+            <h3>Shirt 7</h3> 
+            <p class="productPrice">Price: $33</p> 
+            <p>Size: S, M, L</p> 
+            <button class="addBtn" onclick="openSizeMenu(this)">Add to Cart</button> 
+        </div> 
+        <div class="productCard" data-name="Shirt 8" data-price="29"> 
+            <img src="image9.jpg" alt="Shirt 8"> 
+            <h3>Shirt 8</h3> 
+            <p class="productPrice">Price: $29</p> 
+            <p>Size: S, M, L</p> 
+            <button class="addBtn" onclick="openSizeMenu(this)">Add to Cart</button> 
+        </div> 
+    </div> 
+</section> 
+<!-- SIZE POPUP --> 
+<div id="sizeMenu" class="sizeMenu"> 
+    <h3>Select Size</h3> 
+    <select id="sizeSelect"> 
+        <option value="S">Small (S)</option> 
+        <option value="M">Medium (M)</option> 
+        <option value="L">Large (L)</option> 
+    </select> 
+    <button onclick="addToCart()">Add</button> 
+    <button onclick="closeSizeMenu()">Cancel</button> 
+</div> 
+<!-- CART SUMMARY --> 
+<div class="cartSummary"> 
+    <h3>Cart</h3> 
+    <ul id="cartItems"></ul> 
+    <p>Total: $<span id="cartTotal">0</span></p> 
+    <button id="continueBtn" onclick="goToPayment()">Continue to Payment</button> 
+</div> 
+<footer> 
+    <p>© 2026 Manha Noor. All Rights Reserved.</p> 
+</footer> 
+<script> 
+let selectedProduct = null; 
+let cart = []; 
+
+function openSizeMenu(button) { 
+    selectedProduct = button.closest('.productCard'); 
+    document.getElementById('sizeMenu').style.display = 'block'; 
+} 
+
+function closeSizeMenu() { 
+    document.getElementById('sizeMenu').style.display = 'none'; 
+} 
+
+function addToCart() { 
+    const size = document.getElementById('sizeSelect').value; 
+    const name = selectedProduct.getAttribute('data-name'); 
+    const price = parseFloat(selectedProduct.getAttribute('data-price')); 
+
+    cart.push({ name, price, size }); 
+    updateCart(); 
+    closeSizeMenu(); 
+} 
+
+function updateCart() { 
+    const cartItems = document.getElementById('cartItems'); 
+    const cartTotal = document.getElementById('cartTotal'); 
+    const cartSummary = document.querySelector('.cartSummary'); 
+
+    cartItems.innerHTML = ''; 
+    let total = 0; 
+
+    cart.forEach(item => { 
+        const li = document.createElement('li'); 
+        li.textContent = `${item.name} (Size: ${item.size}) - $${item.price}`; 
+        cartItems.appendChild(li); 
+        total += item.price; 
+    }); 
+
+    cartTotal.textContent = total; 
+
+    if (cart.length > 0) { 
+        cartSummary.style.display = 'block'; 
+    } 
+} 
+
+function goToPayment() { 
+    // Save cart in localStorage to show in payment page 
+    localStorage.setItem('cart', JSON.stringify(cart)); 
+    window.location.href = 'payment.html'; 
+} 
+</script> 
+</body> 
+</html>

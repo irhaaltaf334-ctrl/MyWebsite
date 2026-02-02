@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment | Manha Noor</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdf6f0;
+    color: #3e2f25;
+}
+
+/* ===== HEADER ===== */
+header {
+    width: 100%;
+    padding: 20px 0;
+    background-color: #f7e7d9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-left: 20px;
+}
+
+header nav a {
+    margin-right: 25px;
+    text-decoration: none;
+    color: #3e2f25;
+    font-weight: 600;
+}
+
+/* ===== BILL BOX ===== */
+.bill {
+    max-width: 350px;
+    background-color: #fff7f2;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    text-align: left;
+    animation: popIn 0.8s ease;
+}
+
+.bill h3 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+.bill ul {
+    list-style: none;
+    padding: 0;
+}
+
+.bill li {
+    margin-bottom: 8px;
+}
+
+/* ===== THANK YOU ===== */
+.thank {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 20px;
+    color: #b08a63;
+}
+
+/* ===== WHATSAPP ICON ===== */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+
+.whatsapp img {
+    width: 50px;
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #f7e7d9;
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 50px;
+    color: #3e2f25;
+}
+
+footer h4 {
+    margin-bottom: 10px;
+}
+
+footer p, footer a {
+    margin: 5px 0;
+    color: #3e2f25;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes popIn {
+    from {opacity:0; transform: scale(0.8);}
+    to {opacity:1; transform: scale(1);}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">Manha Noor</div>
+    <nav>
+        <a href="choose.html">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<!-- BILL SUMMARY -->
+<div class="bill">
+    <h3>Bill Summary</h3>
+    <ul id="billItems"></ul>
+    <p>Total: $<span id="billTotal">0</span></p>
+</div>
+
+<p class="thank">Thank you for shopping! See you next time 🙂</p>
+
+<!-- WHATSAPP ICON -->
+<div class="whatsapp">
+    <a href="https://wa.me/923001234567" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <h4>About Manha Noor</h4>
+    <p>We bring you the latest styles with love ❤️</p>
+    <h4>Contact Us</h4>
+    <p>Email: support@manhanoor.com</p>
+    <p>Phone: +92 300 1234567</p>
+</footer>
+
+<script>
+// Load cart from localStorage and display
+const cart = JSON.parse(localStorage.getItem('cart')) || [];
+const billItems = document.getElementById('billItems');
+const billTotal = document.getElementById('billTotal');
+
+let total = 0;
+cart.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = `${item.name} (Size: ${item.size}) - $${item.price}`;
+    billItems.appendChild(li);
+    total += item.price;
+});
+
+billTotal.textContent = total;
+</script>
+
+</body>
+</html>

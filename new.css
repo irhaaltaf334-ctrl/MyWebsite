@@ -1,0 +1,242 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f7f3ee;
+    color: #3e2f25;
+}
+
+/* ===== TOP SLIDING BAR ===== */
+.offerBar {
+    background-color: #c7a17a;
+    overflow: hidden;
+}
+
+.offerTextWrapper {
+    display: flex;
+    width: max-content;
+    animation: slideText 20s linear infinite;
+}
+
+.offerText {
+    padding: 10px 0;
+    font-size: 14px;
+    color: white;
+    white-space: nowrap;
+    margin-right: 50px;
+}
+
+.offerText::after {
+    content: attr(data-text);
+    margin-left: 50px;
+}
+
+    @keyframes slideText {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+}
+
+/* ===== HEADER ===== */
+header {
+    width: 1200px;
+    margin: auto;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: #f7f3ee;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+}
+
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #3e2f25;
+    font-weight: 600;
+}
+
+/* ===== PRODUCTS GRID ===== */
+.productsSection {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.productsSection h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 30px;
+}
+
+.productsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.productCard {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.productCard img {
+    width: 100%;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.productCard img:hover {
+    transform: scale(1.1);
+}
+
+/* ===== PRICE BELOW IMAGE ===== */
+.productCard .productPrice {
+    margin-top: 10px;
+    font-weight: 600;
+    color: #3e2f25;
+}
+
+/* ===== ADD BUTTON ===== */
+.addBtn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #c7a17a;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.addBtn:hover {
+    background-color: #b08a63;
+}
+
+/* ===== SIZE MENU LUXURY ===== */
+.sizeMenu {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fffaf6;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    z-index: 2000;
+    width: 300px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    animation: fadeIn 0.3s ease;
+}
+
+.sizeMenu h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #3e2f25;
+}
+
+.sizeMenu button {
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+.sizeMenu button.addBtn {
+    background-color: #c7a17a;
+    color: white;
+}
+
+.sizeMenu button.addBtn:hover {
+    background-color: #b08a63;
+}
+
+.sizeMenu button.cancelBtn {
+    background-color: #d5d5d5;
+    color: #3e2f25;
+}
+
+.sizeMenu button.cancelBtn:hover {
+    background-color: #bfbfbf;
+}
+
+/* ===== CART SUMMARY LUXURY ===== */
+.cartSummary {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    width: 280px;
+    background: #fffaf6;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    display: none;
+    font-family: 'Poppins', sans-serif;
+    animation: fadeIn 0.3s ease;
+    z-index: 2000;
+}
+
+.cartSummary h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #3e2f25;
+    text-align: center;
+}
+
+.cartSummary ul {
+    list-style: none;
+    padding: 0;
+    max-height: 250px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.cartSummary li {
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.cartSummary p {
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.cartSummary button {
+    width: 100%;
+    padding: 12px 0;
+    border-radius: 25px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #c7a17a;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.cartSummary button:hover {
+    background-color: #b08a63;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -45%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
